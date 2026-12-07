@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Sign up · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="register">
+
+<!-- ============================================================
+     PAGE · SIGN UP — public member sign-up with terms checkbox and a "done" state (from APEX Work "Register", dummy)
+     ============================================================ -->
+<main id="login" class="ax-login ax-daftar">
+  <div class="ax-hero-grid"></div>
+  <div class="ax-hero-glow"></div>
+  <div class="ax-login-inner ax-daftar-inner">
+    <a class="ax-brand" href="login.html" flex="a:middle"><img src="assets/logo.svg" alt="Carbon" width="32"><span>Carbon <span class="ax-muted">Dashboard</span></span></a>
+
+    <form id="reg-form" class="ax-panel ax-panel-glow ax-login-card" autocomplete="off" novalidate>
+      <div class="ax-login-body">
+        <p class="ax-eyebrow"><i class="bx bx-user-plus"></i> Sales team</p>
+        <h1 class="ax-title-sm"><span>Member sign-up</span></h1>
+        <p class="ax-text-sm">Fill in your details. A password is generated for you and shown after you sign up — download the file. The account works once it is <b>approved by an administrator</b>.</p>
+        <fieldset class="ax-fieldset">
+          <label class="ax-label" for="reg-name">Full name <span class="ax-req">*</span></label>
+          <input id="reg-name" class="ax-input" name="name" maxlength="80" required>
+          <label class="ax-label" for="reg-email">Email <span class="ax-req">*</span></label>
+          <input id="reg-email" class="ax-input" type="email" name="email" maxlength="120" placeholder="name@example.com" required>
+          <small class="ax-help-text">Used to sign in.</small>
+          <div class="ax-grid">
+            <div class="ax-field ax-col-6"><label class="ax-label" for="reg-phone">Phone <span class="ax-req">*</span></label><input id="reg-phone" class="ax-input" name="phone" maxlength="20" placeholder="(555) …" required></div>
+            <div class="ax-field ax-col-6"><label class="ax-label" for="reg-region">Region <span class="ax-req">*</span></label><select id="reg-region" class="ax-input" name="region" required><option value="">Choose a state…</option><option>Arizona</option><option>California</option><option>Colorado</option><option>Idaho</option><option>Illinois</option><option>Maine</option><option>Oregon</option><option>Texas</option><option>Washington</option></select></div>
+          </div>
+          <label class="ax-label" for="reg-leader">Team lead code <span class="ax-muted">(optional)</span></label>
+          <input id="reg-leader" class="ax-input" name="leader" maxlength="80" placeholder="e.g. CB-0002, or their name">
+          <small class="ax-help-text">A valid <code>CB-…</code> code places you in that lead's team right away.</small>
+          <label class="ax-check ax-terms-check" for="reg-terms"><input type="checkbox" id="reg-terms" required><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span></label>
+        </fieldset>
+        <p id="reg-error" class="ax-error" hidden></p>
+        <button class="ax-btn ax-btn-light ax-btn-lg ax-btn-block" type="submit">Sign up <i class="bx bx-right-arrow-alt"></i></button>
+        <p class="ax-switch">Already have an account? <a href="login.html">Sign in here</a></p>
+      </div>
+    </form>
+
+    <section id="reg-done" class="ax-panel ax-panel-glow ax-login-card" hidden>
+      <div class="ax-login-body">
+        <p class="ax-eyebrow"><i class="bx bx-check-circle"></i> Sign-up sent</p>
+        <h1 class="ax-title-sm"><span>Save your password</span></h1>
+        <p class="ax-text-sm">Account <b>CB-0022</b> was created and is <b>waiting for administrator approval</b>. Once approved, sign in with your email and the password below.</p>
+        <div class="ax-pass-rules"><p><i class="bx bx-shield-quarter"></i> <b>Why does this password matter?</b></p><ul><li>It is <b>randomly generated</b>. Change it on your Profile page so only you know it.</li><li>Keep the downloaded file somewhere safe.</li></ul></div>
+        <pre class="ax-code" style="margin:14px 0">Email    : you@example.com
+Password : Kx7-mP2q-Wd9z</pre>
+        <button class="ax-btn ax-btn-light ax-btn-block" type="button" data-toast="Credentials downloaded (dummy)"><i class="bx bx-download"></i> Download credentials</button>
+        <p class="ax-switch"><a href="login.html">Go to sign in</a></p>
+      </div>
+    </section>
+    <small class="ax-caption">Copyright &copy; 2026, Anwar Achilles.</small>
+  </div>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

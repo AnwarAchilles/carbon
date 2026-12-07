@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Records · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="table">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · RECORDS — stats, search, status tabs, table, row actions, modal form (dummy, assets/app.js → Demo)
+     ============================================================ -->
+<main class="ax-main" id="page-table">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Records</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Workspace</p>
+        <h1 class="ax-title-sm"><span>Records</span></h1>
+        <p class="ax-text-sm">A sample list page: stats, search, status filter, a table with row actions, and a form in a modal. More inputs on the <a href="form.html">forms page</a>.</p>
+      </div>
+      <button id="demo-new" class="ax-btn ax-btn-light" type="button"><i class="bx bx-plus"></i> Add Record</button>
+    </div>
+
+    <!-- ExuraJS module: stats -->
+    <exura-demostats class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Total</small><b>{{total}}</b></div>
+      <div class="ax-stat ax-panel"><small>Pending</small><b class="ax-warn">{{wait}}</b></div>
+      <div class="ax-stat ax-panel"><small>Active</small><b class="ax-ok">{{active}}</b></div>
+      <div class="ax-stat ax-panel"><small>Rejected</small><b>{{rejected}}</b></div>
+    </exura-demostats>
+
+    <div class="ax-panel ax-table-panel">
+      <div class="ax-table-tools" flex="a:middle j:between">
+        <input id="demo-search" class="ax-input ax-input-sm" type="search" placeholder="Search name, code, region…">
+        <div class="ax-tabs" id="demo-tabs">
+          <button type="button" data-status="" data-label="All" class="active">All</button>
+          <button type="button" data-status="PENDING" data-label="Pending">Pending</button>
+          <button type="button" data-status="ACTIVE" data-label="Active">Active</button>
+          <button type="button" data-status="REJECTED" data-label="Rejected">Rejected</button>
+        </div>
+      </div>
+
+      <!-- ExuraJS module: table -->
+      <exura-demolist>{{{body}}}</exura-demolist>
+    </div>
+  </section>
+</main>
+
+<!-- modal: add / edit record -->
+<div modal id="modal-demo">
+  <div modal-container>
+    <form modal-content class="ax-modal-wide" id="demo-form" autocomplete="off" novalidate>
+      <div modal-header>
+        <h4 id="demo-form-title">Add Record</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <input type="hidden" name="id">
+        <fieldset class="ax-fieldset"><legend>Details</legend><div class="ax-grid">
+          <div class="ax-field ax-col-8"><label class="ax-label" for="d-name">Name <span class="ax-req">*</span></label><input class="ax-input" id="d-name" name="name" maxlength="120" required></div>
+          <div class="ax-field ax-col-4"><label class="ax-label" for="d-status">Status <span class="ax-req">*</span></label><select class="ax-input" id="d-status" name="status" required><option value="PENDING">Pending</option><option value="ACTIVE">Active</option><option value="REJECTED">Rejected</option></select></div>
+          <div class="ax-field ax-col-6"><label class="ax-label" for="d-region">Region <span class="ax-req">*</span></label><input class="ax-input" id="d-region" name="region" maxlength="120" required placeholder="City, State"></div>
+          <div class="ax-field ax-col-6"><label class="ax-label" for="d-lead">Owner</label><input class="ax-input" id="d-lead" name="lead" maxlength="80"></div>
+          <div class="ax-field ax-col-6"><label class="ax-label" for="d-amount">Value ($)</label><input class="ax-input" type="number" id="d-amount" name="amount" min="0" step="100"><small class="ax-help-text">Numbers only.</small></div>
+          <div class="ax-field ax-col-6"><label class="ax-label" for="d-date">Date <span class="ax-req">*</span></label><input class="ax-input" type="date" id="d-date" name="date" required></div>
+        </div></fieldset>
+        <p id="demo-form-error" class="ax-error" hidden></p>
+      </div>
+      <div modal-footer>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="ax-btn ax-btn-light"><i class="bx bx-save"></i> Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

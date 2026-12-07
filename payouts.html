@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Payouts · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="payouts">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · PAYOUTS — period note, totals, commission table with footer (from APEX Work "Komisi", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-payouts">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Payouts</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Payouts</p>
+        <h1 class="ax-title-sm"><span>Payouts</span></h1>
+        <p class="ax-text-sm">Calculated from <b>Won</b> deals you have approved, per closing month: own commission (rate per deal type) + team lead override 2 levels − deductions. <b>Lock period</b> to freeze the numbers, then mark each member as paid.</p>
+      </div>
+      <div class="ax-ag-head" flex="a:middle g:2" style="flex-wrap:wrap;justify-content:flex-end">
+        <select class="ax-input ax-input-sm" aria-label="Month"><option>December 2026</option><option>November 2026</option></select>
+        <button class="ax-btn ax-btn-ghost" type="button" data-toast="Rates dialog (dummy)"><i class="bx bx-slider-alt"></i> Rates</button>
+        <button class="ax-btn ax-btn-ghost" type="button" data-toast="CSV download (dummy)"><i class="bx bx-download"></i> CSV</button>
+        <button class="ax-btn ax-btn-light" type="button" data-confirm="Lock December 2026?|Numbers are frozen; deductions and payments can then be recorded.|Lock"><i class="bx bx-lock-alt"></i> Lock period</button>
+      </div>
+    </div>
+
+    <p class="ax-km-note warn"><i class="bx bx-time-five"></i> <b>Open</b> — calculated live from the current rates and approved deals; numbers can still change. <b>Lock period</b> to freeze them, then record deductions &amp; payments.</p>
+    <div class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Gross</small><b>$4,220</b><span class="ax-stat-sub">own $3,395 · override $825</span></div>
+      <div class="ax-stat ax-panel"><small>Deductions</small><b>$60</b><span class="ax-stat-sub">1 member</span></div>
+      <div class="ax-stat ax-panel"><small>Net</small><b>$4,160</b><span class="ax-stat-sub">5 members</span></div>
+      <div class="ax-stat ax-panel"><small>Paid out</small><b class="ax-ok">$3,300</b><span class="ax-stat-sub">2 of 5 members</span></div>
+    </div>
+
+    <div class="ax-panel ax-table-panel">
+      <div class="ax-table-scroll"><table class="ax-table ax-km-table">
+        <thead><tr><th>Member</th><th class="ax-num">Closing</th><th class="ax-num">Own</th><th class="ax-num">Override</th><th class="ax-num">Gross</th><th class="ax-num">Deduction</th><th class="ax-num">Net</th><th>Status</th><th class="ax-actions-head"></th></tr></thead>
+        <tbody>
+            <tr>
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span><div><span class="ax-mem-name">Emma Carter</span><span class="ax-mem-sub"><code>CB-0001</code> Team lead</span></div></div></td>
+              <td class="ax-num">2×<span class="ax-km-sub">$24,000</span></td>
+              <td class="ax-num">$1,680</td>
+              <td class="ax-num">$420</td>
+              <td class="ax-num">$2,100</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num"><b>$2,100</b></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Paid</span><span class="ax-km-sub">Dec 05, 2026 · bank transfer</span></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Payout details (dummy)" title="Details" aria-label="Details"><i class="bx bx-detail"></i></button>
+                <button class="ax-icon-btn ok" type="button" data-toast="Marked as paid (dummy)" title="Mark as paid" aria-label="Mark as paid"><i class="bx bx-wallet"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span><div><span class="ax-mem-name">Olivia Reed</span><span class="ax-mem-sub"><code>CB-0003</code> Member</span></div></div></td>
+              <td class="ax-num">1×<span class="ax-km-sub">$18,000</span></td>
+              <td class="ax-num">$1,260</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num">$1,260</td>
+              <td class="ax-num">$60<span class="ax-km-sub">late report</span></td>
+              <td class="ax-num"><b>$1,200</b></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Paid</span><span class="ax-km-sub">Dec 05, 2026 · bank transfer</span></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Payout details (dummy)" title="Details" aria-label="Details"><i class="bx bx-detail"></i></button>
+                <button class="ax-icon-btn ok" type="button" data-toast="Marked as paid (dummy)" title="Mark as paid" aria-label="Mark as paid"><i class="bx bx-wallet"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(230 45% 22%);color:hsl(230 70% 78%)">MT</span><div><span class="ax-mem-name">Mia Torres</span><span class="ax-mem-sub"><code>CB-0007</code> Member</span></div></div></td>
+              <td class="ax-num">1×<span class="ax-km-sub">$6,500</span></td>
+              <td class="ax-num">$455</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num">$455</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num"><b>$455</b></td>
+              <td><span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Unpaid</span></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Payout details (dummy)" title="Details" aria-label="Details"><i class="bx bx-detail"></i></button>
+                <button class="ax-icon-btn ok" type="button" data-toast="Marked as paid (dummy)" title="Mark as paid" aria-label="Mark as paid"><i class="bx bx-wallet"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(61 45% 22%);color:hsl(61 70% 78%)">LW</span><div><span class="ax-mem-name">Liam Walker</span><span class="ax-mem-sub"><code>CB-0002</code> Team lead</span></div></div></td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num">$0</td>
+              <td class="ax-num">$310</td>
+              <td class="ax-num">$310</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num"><b>$310</b></td>
+              <td><span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Unpaid</span></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Payout details (dummy)" title="Details" aria-label="Details"><i class="bx bx-detail"></i></button>
+                <button class="ax-icon-btn ok" type="button" data-toast="Marked as paid (dummy)" title="Mark as paid" aria-label="Mark as paid"><i class="bx bx-wallet"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(50 45% 22%);color:hsl(50 70% 78%)">AM</span><div><span class="ax-mem-name">Ava Mitchell</span><span class="ax-mem-sub"><code>CB-0005</code> Team lead</span></div></div></td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num">$0</td>
+              <td class="ax-num">$95</td>
+              <td class="ax-num">$95</td>
+              <td class="ax-num"><span class="ax-muted">–</span></td>
+              <td class="ax-num"><b>$95</b></td>
+              <td><span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Unpaid</span></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Payout details (dummy)" title="Details" aria-label="Details"><i class="bx bx-detail"></i></button>
+                <button class="ax-icon-btn ok" type="button" data-toast="Marked as paid (dummy)" title="Mark as paid" aria-label="Mark as paid"><i class="bx bx-wallet"></i></button>
+              </td>
+            </tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td></td><td class="ax-num">$3,395</td><td class="ax-num">$825</td><td class="ax-num">$4,220</td><td class="ax-num">$60</td><td class="ax-num">$4,160</td><td></td><td class="ax-actions-cell"></td></tr></tfoot>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

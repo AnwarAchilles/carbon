@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Members · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="members">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · MEMBERS — accounts table with approval flow + team tree view (from APEX Work "Anggota", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-members">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Members</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Sales team</p>
+        <h1 class="ax-title-sm"><span>Members</span></h1>
+        <p class="ax-text-sm">Member accounts. Members sign in at <code>/login</code> with email and password; a <b>Team lead</b> leads the members below them (can be nested). People can sign up at <code>/register</code> or be registered by their team lead — those accounts wait for approval here.</p>
+      </div>
+      <div class="ax-mem-head-actions" flex="a:middle g:2">
+        <button id="reg-toggle" class="ax-btn ax-btn-ghost open" type="button"><i class="bx bx-door-open"></i> <span>Sign-up: open</span></button>
+        <button class="ax-btn ax-btn-light" type="button" data-toast="Add member form (dummy)"><i class="bx bx-user-plus"></i> Add member</button>
+      </div>
+    </div>
+
+    <div class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Total</small><b>10</b></div>
+      <div class="ax-stat ax-panel"><small>Active</small><b class="ax-ok">6</b></div>
+      <div class="ax-stat ax-panel"><small>Awaiting approval</small><b class="ax-warn">2</b></div>
+      <div class="ax-stat ax-panel"><small>Team leads</small><b>3</b></div>
+    </div>
+
+    <div class="ax-panel ax-table-panel" data-filter="members">
+      <div class="ax-table-tools ax-mem-tools" flex="a:middle j:between">
+        <div class="ax-tabs" data-tabs="members" role="tablist">
+          <button type="button" data-tab="list" class="active"><i class="bx bx-list-ul"></i> List</button>
+          <button type="button" data-tab="tree"><i class="bx bx-sitemap"></i> Team tree</button>
+        </div>
+        <div class="ax-mem-filter" flex="a:middle g:2">
+          <select class="ax-input ax-input-sm" data-filter-select="level" aria-label="Level"><option value="">All levels</option><option value="lead">Team lead</option><option value="member">Member</option></select>
+          <input class="ax-input ax-input-sm" type="search" data-filter-search placeholder="Search name, email, region…">
+        </div>
+      </div>
+      <div data-pane-of="members" data-pane="list">
+        <div class="ax-mem-count" flex="a:middle j:between"><small class="ax-muted"><span data-filter-count>10</span> of 10 members</small><small class="ax-muted">People sign up at <code>https://example.com/register</code></small></div>
+        <div class="ax-table-scroll">
+          <table class="ax-table">
+            <thead><tr><th>Name</th><th>Status</th><th>Level</th><th>Region</th><th>Team lead</th><th>Last sign-in</th><th class="ax-actions-head"></th></tr></thead>
+            <tbody>
+            <tr class="pending" data-search="grace kim grace.kim@example.com nevada cb-0019" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(191 45% 22%);color:hsl(191 70% 78%)">GK</span><div><span class="ax-mem-name">Grace Kim</span><span class="ax-mem-sub"><code>CB-0019</code> grace.kim@example.com · (702) 555-0119</span><span class="ax-mem-hint"><i class="bx bx-globe"></i> signed up Nov 24, 2026 · invited by CB-0002</span></div></div></td>
+              <td><span class="ax-chip ax-chip-warn"><span class="ax-dot"></span>Awaiting approval</span></td>
+              <td>Member</td>
+              <td>Nevada</td>
+              <td><span class="ax-muted">–</span></td>
+              <td class="ax-when"><span class="ax-muted">never</span></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn ok" type="button" data-toast="Approved (dummy)" title="Approve" aria-label="Approve"><i class="bx bx-check"></i></button><button class="ax-icon-btn danger" type="button" data-toast="Rejected (dummy)" title="Reject" aria-label="Reject"><i class="bx bx-x"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Grace Kim" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="pending" data-search="henry patel henry.patel@example.com ohio cb-0020" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(44 45% 22%);color:hsl(44 70% 78%)">HP</span><div><span class="ax-mem-name">Henry Patel</span><span class="ax-mem-sub"><code>CB-0020</code> henry.patel@example.com · (614) 555-0120</span><span class="ax-mem-hint"><i class="bx bx-globe"></i> registered by Liam Walker · Nov 25, 2026</span></div></div></td>
+              <td><span class="ax-chip ax-chip-warn"><span class="ax-dot"></span>Awaiting approval</span></td>
+              <td>Member</td>
+              <td>Ohio</td>
+              <td><span class="ax-muted">–</span></td>
+              <td class="ax-when"><span class="ax-muted">never</span></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn ok" type="button" data-toast="Approved (dummy)" title="Approve" aria-label="Approve"><i class="bx bx-check"></i></button><button class="ax-icon-btn danger" type="button" data-toast="Rejected (dummy)" title="Reject" aria-label="Reject"><i class="bx bx-x"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Henry Patel" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="emma carter emma.carter@example.com washington cb-0001" data-level="lead">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span><div><span class="ax-mem-name">Emma Carter</span><span class="ax-mem-sub"><code>CB-0001</code> emma.carter@example.com · (206) 555-0101</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td><span class="ax-level lead"><i class="bx bx-crown"></i>Team lead</span><span class="ax-mem-sub">2 direct · 5 total</span></td>
+              <td>Washington</td>
+              <td><span class="ax-muted">–</span></td>
+              <td class="ax-when">Dec 07, 2026 10:38<small>31× · 192.168.1.24</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Emma Carter" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="liam walker liam.walker@example.com texas cb-0002" data-level="lead">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(61 45% 22%);color:hsl(61 70% 78%)">LW</span><div><span class="ax-mem-name">Liam Walker</span><span class="ax-mem-sub"><code>CB-0002</code> liam.walker@example.com · (512) 555-0102</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td><span class="ax-level lead"><i class="bx bx-crown"></i>Team lead</span><span class="ax-mem-sub">2 direct · 2 total</span></td>
+              <td>Texas</td>
+              <td>Emma Carter</td>
+              <td class="ax-when">Dec 06, 2026 16:02<small>18× · 192.168.1.31</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Liam Walker" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="olivia reed olivia.reed@example.com idaho cb-0003" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span><div><span class="ax-mem-name">Olivia Reed</span><span class="ax-mem-sub"><code>CB-0003</code> olivia.reed@example.com · (208) 555-0103</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td>Member</td>
+              <td>Idaho</td>
+              <td>Liam Walker</td>
+              <td class="ax-when">Dec 07, 2026 09:12<small>44× · 10.0.0.12</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Olivia Reed" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="noah bennett noah.bennett@example.com maine cb-0004" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(134 45% 22%);color:hsl(134 70% 78%)">NB</span><div><span class="ax-mem-name">Noah Bennett</span><span class="ax-mem-sub"><code>CB-0004</code> noah.bennett@example.com · (207) 555-0104</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td>Member</td>
+              <td>Maine</td>
+              <td>Liam Walker</td>
+              <td class="ax-when">Nov 22, 2026 13:40<small>9× · 10.0.0.15</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Noah Bennett" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="ava mitchell ava.mitchell@example.com colorado cb-0005" data-level="lead">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(50 45% 22%);color:hsl(50 70% 78%)">AM</span><div><span class="ax-mem-name">Ava Mitchell</span><span class="ax-mem-sub"><code>CB-0005</code> ava.mitchell@example.com · (303) 555-0105</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td><span class="ax-level lead"><i class="bx bx-crown"></i>Team lead</span><span class="ax-mem-sub">1 direct · 1 total</span></td>
+              <td>Colorado</td>
+              <td>Emma Carter</td>
+              <td class="ax-when">Dec 05, 2026 11:20<small>22× · 172.16.0.4</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Ava Mitchell" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="lucas hayes lucas.hayes@example.com illinois cb-0006" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(34 45% 22%);color:hsl(34 70% 78%)">LH</span><div><span class="ax-mem-name">Lucas Hayes</span><span class="ax-mem-sub"><code>CB-0006</code> lucas.hayes@example.com · (312) 555-0106</span></div></div></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td>Member</td>
+              <td>Illinois</td>
+              <td>Ava Mitchell</td>
+              <td class="ax-when">Dec 06, 2026 18:47<small>27× · 172.16.0.9</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Lucas Hayes" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="zoe rivera zoe.rivera@example.com utah cb-0021" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(267 45% 22%);color:hsl(267 70% 78%)">ZR</span><div><span class="ax-mem-name">Zoe Rivera</span><span class="ax-mem-sub"><code>CB-0021</code> zoe.rivera@example.com · (801) 555-0121</span><span class="ax-mem-hint"><i class="bx bx-globe"></i> signed up Nov 20, 2026</span></div></div></td>
+              <td><span class="ax-chip ax-chip-bad"><span class="ax-dot"></span>Rejected</span></td>
+              <td>Member</td>
+              <td>Utah</td>
+              <td><span class="ax-muted">–</span></td>
+              <td class="ax-when"><span class="ax-muted">never</span></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Zoe Rivera" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="off" data-search="ethan brooks ethan.brooks@example.com oregon cb-0008" data-level="member">
+              <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:36px;height:36px;font-size:14px;background:hsl(144 45% 22%);color:hsl(144 70% 78%)">EB</span><div><span class="ax-mem-name">Ethan Brooks</span><span class="ax-mem-sub"><code>CB-0008</code> ethan.brooks@example.com · (503) 555-0108</span></div></div></td>
+              <td><span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Inactive</span></td>
+              <td>Member</td>
+              <td>Oregon</td>
+              <td>Emma Carter</td>
+              <td class="ax-when">Nov 01, 2026 08:15<small>3× · 10.0.0.30</small></td>
+              <td class="ax-actions-cell"><button class="ax-icon-btn" type="button" data-toast="Deactivated (dummy)" title="Deactivate" aria-label="Deactivate"><i class="bx bx-pause-circle"></i></button><button class="ax-icon-btn" type="button" data-toast="Password reset (dummy)" title="Reset password" aria-label="Reset password"><i class="bx bx-key"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit member (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Ethan Brooks" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ax-empty" data-filter-empty hidden><b>Nothing matches</b><span>Change the filter or search.</span></div>
+      </div>
+      <div data-pane-of="members" data-pane="tree" hidden>
+        <div class="ax-tree"><ul><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span><span><b>Emma Carter</b> <i class="bx bx-crown"></i><small>Team lead · Washington</small></span></div><ul><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(61 45% 22%);color:hsl(61 70% 78%)">LW</span><span><b>Liam Walker</b> <i class="bx bx-crown"></i><small>Team lead · Texas</small></span></div><ul><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span><span><b>Olivia Reed</b><small>Member · Idaho</small></span></div></li><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(134 45% 22%);color:hsl(134 70% 78%)">NB</span><span><b>Noah Bennett</b><small>Member · Maine</small></span></div></li></ul></li><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(50 45% 22%);color:hsl(50 70% 78%)">AM</span><span><b>Ava Mitchell</b> <i class="bx bx-crown"></i><small>Team lead · Colorado</small></span></div><ul><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(34 45% 22%);color:hsl(34 70% 78%)">LH</span><span><b>Lucas Hayes</b><small>Member · Illinois</small></span></div></li></ul></li><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(144 45% 22%);color:hsl(144 70% 78%)">EB</span><span><b>Ethan Brooks</b><small>Member · Oregon</small></span></div></li></ul></li></ul><p class="ax-tree-head">No team lead yet</p><ul><li><div class="ax-tree-node"><span class="ax-avatar ax-avatar-ini" style="width:30px;height:30px;font-size:11px;background:hsl(230 45% 22%);color:hsl(230 70% 78%)">MT</span><span><b>Mia Torres</b><small>Member · Arizona</small></span></div></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

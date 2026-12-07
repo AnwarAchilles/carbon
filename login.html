@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Sign in · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="login">
+
+<!-- ============================================================
+     PAGE · SIGN IN — centered card on grid + glow (dummy: any key → index.html)
+     ============================================================ -->
+<main id="login" class="ax-login">
+  <div class="ax-hero-grid"></div>
+  <div class="ax-hero-glow"></div>
+
+  <div class="ax-login-inner">
+    <a class="ax-brand" href="index.html" flex="a:middle">
+      <img src="assets/logo.svg" alt="Carbon" width="36">
+      <span>Carbon <span class="ax-muted">Dashboard</span></span>
+    </a>
+
+    <form id="login-form" class="ax-panel ax-panel-glow ax-login-card" autocomplete="off">
+      <div class="ax-login-body">
+        <p class="ax-eyebrow">Administrator</p>
+        <h1 class="ax-title-sm"><span>Sign in to the Dashboard</span></h1>
+        <p class="ax-text-sm">Enter your access key to continue (dummy: anything works).</p>
+
+        <label class="ax-label" for="login-key"><i class="bx bx-lock-alt"></i> Access key</label>
+        <div class="ax-input-wrap">
+          <input id="login-key" class="ax-input" type="password" name="key" placeholder="••••••••" autofocus>
+          <button type="button" class="ax-input-eye" aria-label="Show key" title="Show key"><i class="bx bx-show"></i></button>
+        </div>
+        <p id="login-error" class="ax-error" hidden></p>
+
+        <button class="ax-btn ax-btn-light ax-btn-lg ax-btn-block" type="submit">Sign in <i class="bx bx-right-arrow-alt"></i></button>
+      </div>
+    </form>
+
+    <p class="ax-switch">No account yet? <a href="register.html">Sign up <i class="bx bx-right-arrow-alt"></i></a></p>
+    <small class="ax-caption">Copyright &copy; 2026, Anwar Achilles.</small>
+  </div>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

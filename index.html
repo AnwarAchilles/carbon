@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Home · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+
+<!-- ============================================================
+     HOME ONLY — glass cards (translucent fill + backdrop blur)
+     The blur only shows when something sits behind it (e.g. a background image on <body>).
+     ============================================================ -->
+<style>
+  body[data-page="home"] {
+    --glass: rgba(14, 16, 19, 0.42);
+    --glass-line: rgba(255, 255, 255, 0.10);
+  }
+  body[data-page="home"] .ax-panel,
+  body[data-page="home"] .ax-sidebar,
+  body[data-page="home"] .ax-topbar {
+    background: var(--glass);
+    border-color: var(--glass-line);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  body[data-page="home"] .ax-panel { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+  body[data-page="home"] .ax-sidebar { background: rgba(10, 11, 13, 0.55); }
+  body[data-page="home"] .ax-topbar { background: rgba(5, 6, 7, 0.45); }
+  body[data-page="home"] .ax-todo a,
+  body[data-page="home"] .ax-action { background: rgba(255, 255, 255, 0.04); border-color: var(--glass-line); }
+  body[data-page="home"] .ax-todo a:hover,
+  body[data-page="home"] .ax-action:hover { background: rgba(255, 255, 255, 0.08); }
+  /* summary cards: 4 per row, every card's meta on two rows */
+  body[data-page="home"] .ax-eval { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1023px) { body[data-page="home"] .ax-eval { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 539px)  { body[data-page="home"] .ax-eval { grid-template-columns: 1fr; } }
+  .ax-eval-meta .ax-eval-row2 { flex-basis: 100%; }
+</style>
+</head>
+<body data-page="home">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · HOME — greeting, summary cards, needs attention, quick actions, recent (dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-home">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Home</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+
+    <!-- greeting -->
+    <div class="ax-panel ax-panel-glow ax-hello">
+      <div class="ax-panel-grid"></div>
+      <div class="ax-hello-body">
+        <p class="ax-eyebrow"><i class="bx bx-sun"></i> Friday, December 4, 2026</p>
+        <h1 class="ax-title-sm"><span>Good morning, Administrator</span></h1>
+        <p class="ax-text-sm">Welcome to your dashboard. <b class="ax-warn">32 sign-ups</b> are waiting for review. <b class="ax-warn">5 tickets</b> need a reply. 18 posts published, 8 API keys active.</p>
+      </div>
+    </div>
+
+    <!-- summary cards -->
+    <div class="ax-eval">
+      <a class="ax-panel ax-eval-card" href="table.html">
+        <div class="ax-eval-head"><span class="ax-eval-icon"><i class="bx bx-group"></i></span><small>Members</small><i class="bx bx-chevron-right ax-eval-go"></i></div>
+        <b>1,248</b>
+        <div class="ax-eval-meta"><span class="ax-ok">1,106 active</span><span class="ax-warn">32 pending</span><span class="ax-eval-row2">110 inactive</span></div>
+        <div class="ax-bar"><i style="width: 89%"></i></div>
+        <small class="ax-eval-foot">89% active · 18 new this week</small>
+      </a>
+      <a class="ax-panel ax-eval-card" href="table.html">
+        <div class="ax-eval-head"><span class="ax-eval-icon"><i class="bx bx-wallet"></i></span><small>Revenue</small><i class="bx bx-chevron-right ax-eval-go"></i></div>
+        <b>$84.2k</b>
+        <div class="ax-eval-meta"><span class="ax-ok">+12% vs last month</span><span class="ax-eval-row2">$7.1k today</span></div>
+        <div class="ax-bar"><i style="width: 72%"></i></div>
+        <small class="ax-eval-foot">72% of this month's target</small>
+      </a>
+      <a class="ax-panel ax-eval-card" href="table.html">
+        <div class="ax-eval-head"><span class="ax-eval-icon"><i class="bx bx-support"></i></span><small>Tickets</small><i class="bx bx-chevron-right ax-eval-go"></i></div>
+        <b>14</b>
+        <div class="ax-eval-meta"><span>open</span><span class="ax-warn">5 need a reply</span><span class="ax-eval-row2 ax-ok">212 solved</span></div>
+        <div class="ax-bar"><i style="width: 94%"></i></div>
+        <small class="ax-eval-foot">94% solved · 9 new this week</small>
+      </a>
+      <a class="ax-panel ax-eval-card" href="table.html">
+        <div class="ax-eval-head"><span class="ax-eval-icon"><i class="bx bx-receipt"></i></span><small>Invoices</small><i class="bx bx-chevron-right ax-eval-go"></i></div>
+        <b>27</b>
+        <div class="ax-eval-meta"><span class="ax-ok">18 paid</span><span class="ax-eval-row2">6 submitted · 3 drafts</span></div>
+        <div class="ax-bar"><i style="width: 75%"></i></div>
+        <small class="ax-eval-foot">Last paid 2 hours ago</small>
+      </a>
+    </div>
+
+    <div class="ax-home-grid">
+
+      <!-- needs attention -->
+      <div class="ax-panel ax-home-panel">
+        <h2 class="ax-home-title"><i class="bx bx-bell"></i> Needs attention <span class="ax-tag">4</span></h2>
+        <ul class="ax-todo">
+          <li class="ax-todo-warn"><a href="table.html">
+            <span class="ax-todo-icon"><i class="bx bx-support"></i></span>
+            <span class="ax-todo-text"><b>5 tickets need a reply</b><small>Reply from the Tickets menu.</small></span>
+            <i class="bx bx-chevron-right ax-todo-go"></i>
+          </a></li>
+          <li class="ax-todo-bad"><a href="table.html">
+            <span class="ax-todo-icon"><i class="bx bx-error"></i></span>
+            <span class="ax-todo-text"><b>Server: last backup failed</b><small>Check the backup log, then run it again.</small></span>
+            <i class="bx bx-chevron-right ax-todo-go"></i>
+          </a></li>
+          <li class="ax-todo-info"><a href="table.html">
+            <span class="ax-todo-icon"><i class="bx bx-user-plus"></i></span>
+            <span class="ax-todo-text"><b>32 member sign-ups pending</b><small>Review them in Records › Pending.</small></span>
+            <i class="bx bx-chevron-right ax-todo-go"></i>
+          </a></li>
+          <li class="ax-todo-warn"><a href="table.html">
+            <span class="ax-todo-icon"><i class="bx bx-key"></i></span>
+            <span class="ax-todo-text"><b>2 API keys expire soon</b><small>Renew them within 14 days.</small></span>
+            <i class="bx bx-chevron-right ax-todo-go"></i>
+          </a></li>
+        </ul>
+      </div>
+
+      <!-- quick actions -->
+      <div class="ax-panel ax-home-panel">
+        <h2 class="ax-home-title"><i class="bx bx-list-check"></i> Quick actions</h2>
+        <div class="ax-actions-grid">
+          <a class="ax-action" href="form.html"><i class="bx bx-edit"></i><span>Fill in a form</span></a>
+          <a class="ax-action hot" href="table.html"><i class="bx bx-user-plus"></i><span>Review sign-ups <b>32</b></span></a>
+          <a class="ax-action" href="table.html"><i class="bx bx-plus-circle"></i><span>Add record</span></a>
+          <a class="ax-action hot" href="#"><i class="bx bx-support"></i><span>Reply to tickets <b>5</b></span></a>
+          <a class="ax-action" href="#"><i class="bx bx-key"></i><span>Create API key</span></a>
+          <button class="ax-action" type="button" id="home-copy"><i class="bx bx-link"></i><span>Copy link</span></button>
+        </div>
+      </div>
+
+      <!-- recent -->
+      <div class="ax-panel ax-home-panel ax-home-wide">
+        <h2 class="ax-home-title"><i class="bx bx-time"></i> Recent</h2>
+        <ul class="ax-recent">
+          <li><a href="table.html">
+            <i class="bx bx-buildings"></i>
+            <span class="ax-recent-text"><b>Northwind Trading Co.</b><small>REC-0001 · Active</small></span>
+            <small class="ax-recent-time">yesterday</small>
+          </a></li>
+          <li><a href="table.html">
+            <i class="bx bx-news"></i>
+            <span class="ax-recent-text"><b>Annual members meeting scheduled for January</b><small>Published · Admin</small></span>
+            <small class="ax-recent-time">2 days ago</small>
+          </a></li>
+          <li><a href="table.html">
+            <i class="bx bx-receipt"></i>
+            <span class="ax-recent-text"><b>INV-0027 · $4,500</b><small>Paid · Liam Walker</small></span>
+            <small class="ax-recent-time">3 days ago</small>
+          </a></li>
+          <li><a href="table.html">
+            <i class="bx bx-support"></i>
+            <span class="ax-recent-text"><b>Cannot sign in to the mobile app</b><small>TCK-00041 · Waiting for user</small></span>
+            <small class="ax-recent-time">5 days ago</small>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

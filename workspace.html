@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>My workspace · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="workspace">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · MY WORKSPACE — member home: profile hero, stats, to-do, KPI progress, account, team (dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-workspace">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Workspace <span class="ax-muted">/</span> My workspace</span>
+    </div>
+    <div flex="a:middle g:2"><a class="ax-icon-btn ax-bell" href="notifications.html" title="Notifications" aria-label="Notifications"><i class="bx bx-bell"></i><span class="ax-bell-n">2</span></a><span class="ax-chip"><span class="ax-avatar ax-avatar-ini" style="width:22px;height:22px;font-size:8px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span>Emma Carter <span class="ax-muted">· Team lead</span></span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div class="ax-person ax-ws-who">
+        <a href="profile.html" title="Change profile photo"><span class="ax-avatar ax-avatar-ini" style="width:64px;height:64px;font-size:24px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span></a>
+        <div>
+          <p class="ax-eyebrow" id="ws-greet">Welcome</p>
+          <h1 class="ax-title-sm"><span>Emma Carter</span></h1>
+          <p class="ax-text-sm"><code>CB-0001</code> · Team lead · Washington</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ax-stats">
+      <a class="ax-stat ax-panel ax-stat-link" href="pipeline.html"><small>Activities this month</small><b>4</b><span class="ax-stat-sub">2 in progress</span></a>
+      <a class="ax-stat ax-panel ax-stat-link" href="pipeline.html"><small>Won this month</small><b class="ax-ok">1</b><span class="ax-stat-sub">$14,000</span></a>
+      <a class="ax-stat ax-panel ax-stat-link" href="payouts.html"><small>Payout this month</small><b>$1,260</b><span class="ax-stat-sub">estimate</span></a>
+      <div class="ax-stat ax-panel"><small>Team members</small><b>6</b></div>
+    </div>
+
+    <div class="ax-ws-grid ax-ws-work">
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-task"></i> To do <span class="ax-ws-n">3</span>
+          <a class="ax-btn ax-btn-light ax-btn-sm ax-ws-cta" href="pipeline.html"><i class="bx bx-plus"></i> Activity</a></h3>
+        <ul class="ax-ws-todo"><li class="mid"><a href="pipeline.html"><i class="bx bx-calendar-plus"></i><span><small>Add activities for this month: 2 of 4 so far</small></span><i class="bx bx-chevron-right"></i></a></li><li class="high"><a href="pipeline.html"><i class="bx bx-error-circle"></i><span><small>"Harbor Fisheries" has had no progress for 15 days</small></span><i class="bx bx-chevron-right"></i></a></li><li class=""><a href="pipeline.html"><i class="bx bx-camera"></i><span><small>Attach a photo to your last visit</small></span><i class="bx bx-chevron-right"></i></a></li></ul>
+      </article>
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-line-chart"></i> Progress this month <a class="ax-ws-more" href="analytics.html">Full report <i class="bx bx-right-arrow-alt"></i></a></h3>
+        <div class="ax-prog-score fair"><b>58</b><span><span class="ax-chip ax-chip-warn"><span class="ax-dot"></span>Fair</span><small>KPI score · last worked 2 hours ago</small></span></div>
+        <div class="ax-prog-row"><span>Activities</span><span class="ax-an-meter ax-prog-meter"><i style="width:50%"></i></span><b>2<small>/4</small></b><small class="ax-prog-sub">1 won · 1 in progress</small></div><div class="ax-prog-row"><span>Active days</span><span class="ax-an-meter ax-prog-meter"><i style="width:67%"></i></span><b>2<small>/3</small></b><small class="ax-prog-sub">target up to today</small></div><div class="ax-prog-row"><span>Progress</span><span class="ax-an-meter ax-prog-meter"><i style="width:75%"></i></span><b>3<small>/4</small></b><small class="ax-prog-sub">67% with photo</small></div><div class="ax-prog-row"><span>Open deals</span><span class="ax-an-meter ax-prog-meter"><i style="width:48%"></i></span><b>48<small>%</small></b><small class="ax-prog-sub">average stage of 2 open deals</small></div>
+      </article>
+    </div>
+
+    <div class="ax-ws-grid">
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-id-card"></i> My account</h3>
+        <dl class="ax-dl"><dt>Code</dt><dd><code>CB-0001</code></dd><dt>Email</dt><dd>emma.carter@example.com</dd><dt>Level</dt><dd>Team lead</dd><dt>Team lead</dt><dd><span class="ax-muted">–</span></dd>
+          <dt>Region</dt><dd>Washington</dd><dt>Phone</dt><dd>(206) 555-0101</dd><dt>Joined</dt><dd>January 29, 2026</dd><dt>Last sign-in</dt><dd>Dec 07, 2026 10:38</dd></dl>
+      </article>
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-sitemap"></i> My team (6)</h3>
+        <ul class="ax-team-list"><li class="" style="padding-left:0px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(61 45% 22%);color:hsl(61 70% 78%)">LW</span><span><b>Liam Walker</b> <i class="bx bx-crown"></i><br><small>Team lead · Texas</small></span><span class="ax-team-right"><small>(512) 555-0102</small></span></li><li class="" style="padding-left:18px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span><span><b>Olivia Reed</b><br><small>Member · Idaho</small></span><span class="ax-team-right"><small>(208) 555-0103</small></span></li><li class="" style="padding-left:18px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(134 45% 22%);color:hsl(134 70% 78%)">NB</span><span><b>Noah Bennett</b><br><small>Member · Maine</small></span><span class="ax-team-right"><small>(207) 555-0104</small></span></li><li class="off" style="padding-left:18px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(144 45% 22%);color:hsl(144 70% 78%)">EB</span><span><b>Ethan Brooks</b><br><small>Member · Oregon · inactive</small></span><span class="ax-team-right"><small>(503) 555-0108</small></span></li><li class="" style="padding-left:0px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(50 45% 22%);color:hsl(50 70% 78%)">AM</span><span><b>Ava Mitchell</b> <i class="bx bx-crown"></i><br><small>Team lead · Colorado</small></span><span class="ax-team-right"><small>(303) 555-0105</small></span></li><li class="" style="padding-left:18px"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(34 45% 22%);color:hsl(34 70% 78%)">LH</span><span><b>Lucas Hayes</b><br><small>Member · Illinois</small></span><span class="ax-team-right"><small>(312) 555-0106</small></span></li></ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

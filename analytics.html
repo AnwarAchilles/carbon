@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Analytics · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="analytics">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · ANALYTICS — KPI stats, daily bar chart, stage funnel, scored member table (from APEX Work "Analitik", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-analytics">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Analytics</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Analytics</p>
+        <h1 class="ax-title-sm"><span>Team KPI</span></h1>
+        <p class="ax-text-sm">Is the work really being done: activities, recorded progress, active days, photo proof, and when someone last worked. Lowest scores first — <b>Poor</b> means they need a nudge or help.</p>
+      </div>
+      <div class="ax-ag-head" flex="a:middle g:2">
+        <select class="ax-input ax-input-sm" aria-label="Month"><option>December 2026</option><option>November 2026</option><option>October 2026</option></select>
+        <button class="ax-btn ax-btn-ghost" type="button" data-toast="Targets dialog (dummy)"><i class="bx bx-target-lock"></i> Targets</button>
+      </div>
+    </div>
+
+    <div class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Average score</small><b>56</b><span class="ax-stat-sub">6 active members</span></div>
+      <div class="ax-stat ax-panel"><small>Poor</small><b class="ax-bad">2</b><span class="ax-stat-sub">fair 2 · good 2</span></div>
+      <div class="ax-stat ax-panel"><small>Progress logged</small><b>20</b><span class="ax-stat-sub">12 activities this month</span></div>
+      <div class="ax-stat ax-panel"><small>Closing</small><b class="ax-ok">$38,500</b><span class="ax-stat-sub">5 deals won</span></div>
+    </div>
+
+    <div class="ax-an-grid">
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-bar-chart-alt-2"></i> Team daily activity</h3>
+        <div class="ax-an-daily"><div class="ax-an-bars"><span class="" title="Dec 01: 5 updates"><i style="height:50%"></i><small>1</small></span><span class="" title="Dec 02: 3 updates"><i style="height:35%"></i><small>2</small></span><span class="" title="Dec 03: 6 updates"><i style="height:65%"></i><small>3</small></span><span class="" title="Dec 04: 10 updates"><i style="height:100%"></i><small>4</small></span><span class="" title="Dec 05: 2 updates"><i style="height:20%"></i><small>5</small></span><span class="sun" title="Dec 06: 1 updates"><i style="height:10%"></i><small>6</small></span><span class="" title="Dec 07: 4 updates"><i style="height:45%"></i><small>7</small></span><span class=" future" title="Dec 08: 0 updates"><i style="height:0%"></i><small>8</small></span><span class=" future" title="Dec 09: 0 updates"><i style="height:0%"></i><small>9</small></span><span class=" future" title="Dec 10: 0 updates"><i style="height:0%"></i><small>10</small></span><span class=" future" title="Dec 11: 0 updates"><i style="height:0%"></i><small>11</small></span><span class=" future" title="Dec 12: 0 updates"><i style="height:0%"></i><small>12</small></span><span class="sun future" title="Dec 13: 0 updates"><i style="height:0%"></i><small>13</small></span><span class=" future" title="Dec 14: 0 updates"><i style="height:0%"></i><small>14</small></span><span class=" future" title="Dec 15: 0 updates"><i style="height:0%"></i><small>15</small></span><span class=" future" title="Dec 16: 0 updates"><i style="height:0%"></i><small>16</small></span><span class=" future" title="Dec 17: 0 updates"><i style="height:0%"></i><small>17</small></span><span class=" future" title="Dec 18: 0 updates"><i style="height:0%"></i><small>18</small></span><span class=" future" title="Dec 19: 0 updates"><i style="height:0%"></i><small>19</small></span><span class="sun future" title="Dec 20: 0 updates"><i style="height:0%"></i><small>20</small></span><span class=" future" title="Dec 21: 0 updates"><i style="height:0%"></i><small>21</small></span><span class=" future" title="Dec 22: 0 updates"><i style="height:0%"></i><small>22</small></span><span class=" future" title="Dec 23: 0 updates"><i style="height:0%"></i><small>23</small></span><span class=" future" title="Dec 24: 0 updates"><i style="height:0%"></i><small>24</small></span><span class=" future" title="Dec 25: 0 updates"><i style="height:0%"></i><small>25</small></span><span class=" future" title="Dec 26: 0 updates"><i style="height:0%"></i><small>26</small></span><span class="sun future" title="Dec 27: 0 updates"><i style="height:0%"></i><small>27</small></span><span class=" future" title="Dec 28: 0 updates"><i style="height:0%"></i><small>28</small></span><span class=" future" title="Dec 29: 0 updates"><i style="height:0%"></i><small>29</small></span><span class=" future" title="Dec 30: 0 updates"><i style="height:0%"></i><small>30</small></span><span class=" future" title="Dec 31: 0 updates"><i style="height:0%"></i><small>31</small></span></div>
+        <p class="ax-help-text">6 active days · 32 updates · Sundays are hatched</p></div>
+      </article>
+      <article class="ax-panel ax-card">
+        <h3 class="ax-card-title"><i class="bx bx-filter-alt"></i> Stage funnel</h3>
+        <div class="ax-an-funnel"><div class="ax-an-frow agenda"><span>Activities</span><span class="ax-an-fbar"><i style="width:100%"></i></span><b>24</b></div><div class="ax-an-frow hubungi"><span>Contacted</span><span class="ax-an-fbar"><i style="width:79%"></i></span><b>19</b></div><div class="ax-an-frow kunjungan"><span>Visit</span><span class="ax-an-fbar"><i style="width:58%"></i></span><b>14</b></div><div class="ax-an-frow presentasi"><span>Demo</span><span class="ax-an-fbar"><i style="width:42%"></i></span><b>10</b></div><div class="ax-an-frow negosiasi"><span>Negotiation</span><span class="ax-an-fbar"><i style="width:29%"></i></span><b>7</b></div><div class="ax-an-frow closing"><span>Closing</span><span class="ax-an-fbar"><i style="width:17%"></i></span><b>4</b></div><div class="ax-an-frow won"><span>Won</span><span class="ax-an-fbar"><i style="width:8%"></i></span><b>2</b></div></div>
+      </article>
+    </div>
+
+    <div data-filter="kpi">
+      <div class="ax-an-bar" flex="a:middle j:between">
+        <div class="ax-an-filter">
+          <button type="button" class="active" data-filter-tag="grade" data-value="">All <span>6</span></button>
+          <button type="button" data-filter-tag="grade" data-value="low">Poor <span>2</span></button>
+          <button type="button" data-filter-tag="grade" data-value="fair">Fair <span>2</span></button>
+          <button type="button" data-filter-tag="grade" data-value="good">Good <span>2</span></button>
+        </div>
+        <input class="ax-input ax-input-sm" type="search" data-filter-search placeholder="Search name / code / region…">
+      </div>
+      <div class="ax-panel ax-table-panel">
+        <div class="ax-table-scroll"><table class="ax-table">
+          <thead><tr><th>Member</th><th>Score</th><th class="ax-num">Activities</th><th class="ax-num">Active days</th><th class="ax-num">Progress</th><th>Last worked</th><th class="ax-num">Closing</th><th>Flags</th><th class="ax-actions-head"></th></tr></thead>
+          <tbody>
+          <tr class="ax-an-low" data-search="noah bennett cb-0004 maine" data-grade="low">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(134 45% 22%);color:hsl(134 70% 78%)">NB</span><div><span class="ax-mem-name">Noah Bennett</span><span class="ax-mem-sub"><code>CB-0004</code> Member · Maine</span></div></div></td>
+            <td><div class="ax-an-score low"><b>18</b><span class="ax-an-meter"><i style="width:18%"></i></span> <span class="ax-chip ax-chip-bad"><span class="ax-dot"></span>Poor</span></div></td>
+            <td class="ax-num">0<span class="ax-muted">/4</span><span class="ax-km-sub">1 open · 0 won</span></td>
+            <td class="ax-num">1<span class="ax-muted">/3</span></td>
+            <td class="ax-num">0<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 0%</span></td>
+            <td class="ax-when">15 days ago</td>
+            <td class="ax-num"><span class="ax-muted">–</span></td>
+            <td class="ax-an-flags"><span>No activity this month</span><span>Inactive for 15 days</span></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          <tr class="ax-an-low" data-search="ethan brooks cb-0008 oregon" data-grade="low">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(144 45% 22%);color:hsl(144 70% 78%)">EB</span><div><span class="ax-mem-name">Ethan Brooks</span><span class="ax-mem-sub"><code>CB-0008</code> Member · Oregon</span></div></div></td>
+            <td><div class="ax-an-score low"><b>31</b><span class="ax-an-meter"><i style="width:31%"></i></span> <span class="ax-chip ax-chip-bad"><span class="ax-dot"></span>Poor</span></div></td>
+            <td class="ax-num">1<span class="ax-muted">/4</span><span class="ax-km-sub">1 open · 0 won</span></td>
+            <td class="ax-num">1<span class="ax-muted">/3</span></td>
+            <td class="ax-num">1<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 0%</span></td>
+            <td class="ax-when">6 days ago</td>
+            <td class="ax-num"><span class="ax-muted">–</span></td>
+            <td class="ax-an-flags"><span>1 stalled deal</span></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          <tr class="ax-an-fair" data-search="lucas hayes cb-0006 illinois" data-grade="fair">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(34 45% 22%);color:hsl(34 70% 78%)">LH</span><div><span class="ax-mem-name">Lucas Hayes</span><span class="ax-mem-sub"><code>CB-0006</code> Member · Illinois</span></div></div></td>
+            <td><div class="ax-an-score fair"><b>52</b><span class="ax-an-meter"><i style="width:52%"></i></span> <span class="ax-chip ax-chip-warn"><span class="ax-dot"></span>Fair</span></div></td>
+            <td class="ax-num">2<span class="ax-muted">/4</span><span class="ax-km-sub">2 open · 0 won</span></td>
+            <td class="ax-num">2<span class="ax-muted">/3</span></td>
+            <td class="ax-num">3<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 33%</span></td>
+            <td class="ax-when">yesterday</td>
+            <td class="ax-num"><span class="ax-muted">–</span></td>
+            <td class="ax-an-flags"></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          <tr class="ax-an-fair" data-search="emma carter cb-0001 washington" data-grade="fair">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span><div><span class="ax-mem-name">Emma Carter</span><span class="ax-mem-sub"><code>CB-0001</code> Team lead · Washington</span></div></div></td>
+            <td><div class="ax-an-score fair"><b>58</b><span class="ax-an-meter"><i style="width:58%"></i></span> <span class="ax-chip ax-chip-warn"><span class="ax-dot"></span>Fair</span></div></td>
+            <td class="ax-num">2<span class="ax-muted">/4</span><span class="ax-km-sub">1 open · 1 won</span></td>
+            <td class="ax-num">2<span class="ax-muted">/3</span></td>
+            <td class="ax-num">3<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 67%</span></td>
+            <td class="ax-when">2 hours ago</td>
+            <td class="ax-num">$14,000</td>
+            <td class="ax-an-flags"></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          <tr class="ax-an-good" data-search="olivia reed cb-0003 idaho" data-grade="good">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span><div><span class="ax-mem-name">Olivia Reed</span><span class="ax-mem-sub"><code>CB-0003</code> Member · Idaho</span></div></div></td>
+            <td><div class="ax-an-score good"><b>84</b><span class="ax-an-meter"><i style="width:84%"></i></span> <span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Good</span></div></td>
+            <td class="ax-num">4<span class="ax-muted">/4</span><span class="ax-km-sub">1 open · 2 won</span></td>
+            <td class="ax-num">3<span class="ax-muted">/3</span></td>
+            <td class="ax-num">6<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 83%</span></td>
+            <td class="ax-when">today</td>
+            <td class="ax-num">$18,000</td>
+            <td class="ax-an-flags"></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          <tr class="ax-an-good" data-search="mia torres cb-0007 arizona" data-grade="good">
+            <td><div class="ax-person"><span class="ax-avatar ax-avatar-ini" style="width:34px;height:34px;font-size:13px;background:hsl(230 45% 22%);color:hsl(230 70% 78%)">MT</span><div><span class="ax-mem-name">Mia Torres</span><span class="ax-mem-sub"><code>CB-0007</code> Member · Arizona</span></div></div></td>
+            <td><div class="ax-an-score good"><b>91</b><span class="ax-an-meter"><i style="width:91%"></i></span> <span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Good</span></div></td>
+            <td class="ax-num">5<span class="ax-muted">/4</span><span class="ax-km-sub">2 open · 2 won</span></td>
+            <td class="ax-num">3<span class="ax-muted">/3</span></td>
+            <td class="ax-num">7<span class="ax-muted">/4</span><span class="ax-km-sub"><i class="bx bx-camera"></i> 100%</span></td>
+            <td class="ax-when">today</td>
+            <td class="ax-num">$6,500</td>
+            <td class="ax-an-flags"></td>
+            <td class="ax-actions-cell">
+              <button class="ax-icon-btn" type="button" data-toast="Work report (dummy)" title="Work report" aria-label="Report"><i class="bx bx-line-chart"></i></button>
+              <a class="ax-icon-btn" href="notifications.html" title="Send notification" aria-label="Send notification"><i class="bx bx-bell-plus"></i></a>
+            </td>
+          </tr>
+          </tbody>
+        </table></div>
+        <div class="ax-empty" data-filter-empty hidden><b>Nothing matches</b><span>Change the filter or search.</span></div>
+      </div>
+    </div>
+
+    <details class="ax-panel ax-help" style="margin-top:16px">
+      <summary>How the score is calculated</summary>
+      <div class="ax-help-body"><p class="ax-text-sm">Activities 30% · active days 25% · progress 25% · photo proof 10% · recency 10%. Below 40 is <b>Poor</b>, 40–69 <b>Fair</b>, 70 and up <b>Good</b>.</p></div>
+    </details>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

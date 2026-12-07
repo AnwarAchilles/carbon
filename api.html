@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>API keys · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="api">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · API KEYS — key table with scopes, activity log card with tabs, help details (from APEX Work "API Key", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-api">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> API keys</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Access</p>
+        <h1 class="ax-title-sm"><span>API keys</span></h1>
+        <p class="ax-text-sm">Keys for other apps that call the public API. Each key has its own access (scope).</p>
+      </div>
+      <button class="ax-btn ax-btn-light" type="button" data-toast="New API key (dummy)"><i class="bx bx-plus"></i> Create API key</button>
+    </div>
+
+    <div class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Total</small><b>3</b></div>
+      <div class="ax-stat ax-panel"><small>Active</small><b class="ax-ok">2</b></div>
+      <div class="ax-stat ax-panel"><small>Inactive · Expired</small><b>1</b></div>
+      <div class="ax-stat ax-panel"><small>Total calls</small><b>1,603</b></div>
+    </div>
+
+    <div class="ax-panel ax-table-panel" data-filter="keys">
+      <div class="ax-table-tools" flex="a:middle j:between">
+        <input class="ax-input ax-input-sm" type="search" data-filter-search placeholder="Search name, note, scope…">
+        <small class="ax-muted"><span data-filter-count>3</span> of 3 keys</small>
+      </div>
+      <div class="ax-table-scroll"><table class="ax-table">
+        <thead><tr><th>Name · Key</th><th>Scope</th><th>Status</th><th>Last used</th><th class="ax-actions-head"></th></tr></thead>
+        <tbody>
+            <tr class="" data-search="status ping ping:read">
+              <td class="ax-key-cell"><span class="ax-key-name">Status ping</span><code class="ax-key">cbn_live_pg••••••a1f3</code><span class="ax-key-note">created Nov 25, 2026</span></td>
+              <td><div class="ax-tag-list"><span class="ax-tag ax-scope-tag">ping:read</span></div><span class="ax-key-note"><i class="bx bx-infinite"></i> no expiry</span></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td class="ax-when">Dec 07, 2026 09:19<small>214× · 34.120.8.1</small></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Key rotated (dummy)" title="Rotate key" aria-label="Rotate"><i class="bx bx-refresh"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit key (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Status ping" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="" data-search="reporting bot reports:read">
+              <td class="ax-key-cell"><span class="ax-key-name">Reporting bot</span><code class="ax-key">cbn_live_rb••••••77c0</code><span class="ax-key-note">created Nov 25, 2026</span></td>
+              <td><div class="ax-tag-list"><span class="ax-tag ax-scope-tag">reports:read</span></div><span class="ax-key-note"><i class="bx bx-infinite"></i> expires Mar 01, 2027</span><span class="ax-key-note">MCP 13× · last <code>kpi_summary</code></span></td>
+              <td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Active</span></td>
+              <td class="ax-when">Dec 06, 2026 23:49<small>1,302× · 52.14.2.9</small></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Key rotated (dummy)" title="Rotate key" aria-label="Rotate"><i class="bx bx-refresh"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit key (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Reporting bot" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="off" data-search="old importer members:write">
+              <td class="ax-key-cell"><span class="ax-key-name">Old importer</span><code class="ax-key">cbn_live_oi••••••09bd</code><span class="ax-key-note">created Nov 25, 2026</span></td>
+              <td><div class="ax-tag-list"><span class="ax-tag ax-scope-tag">members:write</span></div><span class="ax-key-note"><i class="bx bx-infinite"></i> expired Nov 30, 2026</span></td>
+              <td><span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Expired</span></td>
+              <td class="ax-when">Nov 29, 2026 18:02<small>87× · 10.0.0.4</small></td>
+              <td class="ax-actions-cell">
+                <button class="ax-icon-btn" type="button" data-toast="Key rotated (dummy)" title="Rotate key" aria-label="Rotate"><i class="bx bx-refresh"></i></button>
+                <button class="ax-icon-btn" type="button" data-toast="Edit key (dummy)" title="Edit" aria-label="Edit"><i class="bx bx-pencil"></i></button>
+                <button class="ax-icon-btn danger" type="button" data-delete="Old importer" title="Delete" aria-label="Delete"><i class="bx bx-trash"></i></button>
+              </td>
+            </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="ax-panel ax-table-panel ax-mcp-card">
+      <div class="ax-table-tools" flex="a:middle j:between">
+        <div flex="a:middle g:2"><b><i class="bx bx-bot"></i> MCP activity</b> <small class="ax-muted">24 hours: 42 requests · 13 tools · 1 rejected · 2 IPs</small></div>
+        <div class="ax-tabs" data-tabs="mcp"><button type="button" data-tab="clients" class="active">Clients</button><button type="button" data-tab="log">Request log</button></div>
+      </div>
+      <div data-pane-of="mcp" data-pane="clients">
+        <div class="ax-table-scroll"><table class="ax-table"><thead><tr><th>Status</th><th>Key</th><th>Real IP</th><th>App</th><th>Requests</th><th>Last</th><th>Time</th></tr></thead><tbody>
+              <tr><td><span class="ax-chip ax-chip-ok">Active</span></td><td><b>Reporting bot</b></td><td><code>52.14.2.9</code></td>
+                <td class="ax-mcp-ua">claude-ai 0.1.0<small>Claude-User</small></td><td>41×<small class="ax-km-sub">13 tools</small></td><td>tools/call<small class="ax-km-sub">200</small></td><td class="ax-when">Dec 07, 2026 10:21</td></tr>
+              <tr><td><span class="ax-chip ax-chip-off">Idle</span></td><td><span class="ax-chip ax-chip-warn">no key</span></td><td><code>127.0.0.1</code></td>
+                <td class="ax-mcp-ua">–<small>curl/8</small></td><td>1×<small class="ax-km-sub">0 tools · <span class="ax-bad">1 rejected</span></small></td><td>tools/list<small class="ax-km-sub">401</small></td><td class="ax-when">Dec 06, 2026 23:49</td></tr>
+        </tbody></table></div>
+      </div>
+      <div data-pane-of="mcp" data-pane="log" hidden>
+        <div class="ax-table-scroll"><table class="ax-table"><thead><tr><th>Time</th><th>Key</th><th>Method</th><th>Code</th></tr></thead><tbody>
+          <tr><td class="ax-when">10:21:04</td><td>Reporting bot</td><td><code>tools/call kpi_summary</code></td><td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>200</span></td></tr>
+          <tr><td class="ax-when">10:20:58</td><td>Reporting bot</td><td><code>tools/list</code></td><td><span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>200</span></td></tr>
+          <tr><td class="ax-when">23:49:12</td><td><span class="ax-chip ax-chip-warn">no key</span></td><td><code>tools/list</code></td><td><span class="ax-chip ax-chip-bad"><span class="ax-dot"></span>401</span></td></tr>
+        </tbody></table></div>
+      </div>
+      <p class="ax-text-sm" style="padding:14px 18px 18px;margin:0">One client row = one key + real IP + app (user agent). <b>Active</b> = a request in the last 15 minutes.</p>
+    </div>
+
+    <details class="ax-panel ax-help">
+      <summary>How to use an API key</summary>
+      <div class="ax-help-body"><p class="ax-text-sm">Send the key in the <code>Authorization: Bearer &lt;key&gt;</code> header. Read routes need a <code>:read</code> scope, writes need <code>:write</code>.</p>
+        <pre class="ax-code">curl https://example.com/api/ping \
+  -H "Authorization: Bearer cbn_live_••••"</pre></div>
+    </details>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

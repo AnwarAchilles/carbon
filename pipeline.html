@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Pipeline · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="pipeline">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · PIPELINE — activities/deals with stage progress, flags & filters (from APEX Work "Agenda", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-pipeline">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Pipeline</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Sales work</p>
+        <h1 class="ax-title-sm"><span>Pipeline</span></h1>
+        <p class="ax-text-sm">Every activity of the team: this month's goals, progress per stage, and the outcome. <b>Won</b> deals wait for your verification before they count.</p>
+      </div>
+      <div class="ax-ag-head" flex="a:middle g:2">
+        <input class="ax-input ax-input-sm" type="month" value="2026-12" aria-label="Month">
+        <button class="ax-btn ax-btn-light" type="button" data-toast="New activity form (dummy)"><i class="bx bx-plus"></i> Add activity</button>
+      </div>
+    </div>
+
+    <div class="ax-stats">
+      <div class="ax-stat ax-panel"><small>Activities</small><b>8</b><span class="ax-stat-sub">1 planned</span></div>
+      <div class="ax-stat ax-panel"><small>In progress</small><b>4</b><span class="ax-stat-sub">2 stalled ≥ 14 days</span></div>
+      <div class="ax-stat ax-panel"><small>Won</small><b class="ax-ok">2</b><span class="ax-stat-sub">$24,500</span></div>
+      <div class="ax-stat ax-panel"><small>Lost · Cancelled</small><b>1</b><span class="ax-stat-sub"></span></div>
+    </div>
+
+    <div class="ax-panel ax-table-panel" data-filter="deals">
+      <div class="ax-table-tools ax-mem-tools" flex="a:middle j:between">
+        <div class="ax-tabs" role="tablist">
+          <button type="button" data-filter-tag="scope" data-value="" class="active"><i class="bx bx-list-ul"></i> All</button>
+          <button type="button" data-filter-tag="scope" data-value="verify"><i class="bx bx-badge-check"></i> Awaiting verification <b>2</b></button>
+        </div>
+        <div class="ax-mem-filter" flex="a:middle g:2">
+          <select class="ax-input ax-input-sm" data-filter-select="owner" aria-label="Member"><option value="">All members</option><option>Ava Mitchell</option><option>Emma Carter</option><option>Ethan Brooks</option><option>Liam Walker</option><option>Lucas Hayes</option><option>Mia Torres</option><option>Noah Bennett</option><option>Olivia Reed</option></select>
+          <select class="ax-input ax-input-sm" data-filter-select="status" aria-label="Status"><option value="">All statuses</option><option value="plan">Planned</option><option value="run">In progress</option><option value="won">Won</option><option value="lost">Lost</option></select>
+          <input class="ax-input ax-input-sm" type="search" data-filter-search placeholder="Search goal, target, member…">
+        </div>
+      </div>
+      <div class="ax-mem-count"><small class="ax-muted"><span data-filter-count>8</span> activities · December 2026</small></div>
+      <ul class="ax-ag-list">
+        <li class="ax-ag-item" data-search="closing northwind trading northwind trading emma carter washington" data-status="run" data-scope="all" data-owner="Emma Carter">
+          <div class="ax-ag-avatar" title="Emma Carter"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(125 45% 22%);color:hsl(125 70% 78%)">EC</span></div>
+          <div>
+            <span class="ax-ag-title">Closing Northwind Trading</span>
+            <span class="ax-ag-meta"><code>DL-00010</code> Northwind Trading · New customer · Washington · <b>Emma Carter</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">carried over from November</span><span class="ax-ag-flag bad">verification rejected</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Closing · 5 updates</small>
+            <span class="ax-ag-bar"><span style="width:83%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-info"><span class="ax-dot"></span>In progress</span>
+            <small>target $14,000</small>
+            <small>active Nov 24, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="visit bluebird logistics bluebird logistics liam walker texas" data-status="run" data-scope="all" data-owner="Liam Walker">
+          <div class="ax-ag-avatar" title="Liam Walker"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(61 45% 22%);color:hsl(61 70% 78%)">LW</span></div>
+          <div>
+            <span class="ax-ag-title">Visit Bluebird Logistics</span>
+            <span class="ax-ag-meta"><code>DL-00017</code> Bluebird Logistics · New customer · Texas · <b>Liam Walker</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">carried over from November</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Visit · 2 updates</small>
+            <span class="ax-ag-bar"><span style="width:33%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-info"><span class="ax-dot"></span>In progress</span>
+            <small>target $12,000</small>
+            <small>active Nov 24, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="contract renewal greenfield farms greenfield farms olivia reed idaho" data-status="won" data-scope="verify" data-owner="Olivia Reed">
+          <div class="ax-ag-avatar" title="Olivia Reed"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(236 45% 22%);color:hsl(236 70% 78%)">OR</span></div>
+          <div>
+            <span class="ax-ag-title">Contract renewal Greenfield Farms</span>
+            <span class="ax-ag-meta"><code>DL-00023</code> Greenfield Farms · Renewal · Idaho · <b>Olivia Reed</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">awaiting verification</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Won · 6 updates</small>
+            <span class="ax-ag-bar"><span style="width:100%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Won</span>
+            <small>target $18,000</small>
+            <small>active Dec 03, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="product demo summit union summit employees union ava mitchell colorado" data-status="plan" data-scope="all" data-owner="Ava Mitchell">
+          <div class="ax-ag-avatar" title="Ava Mitchell"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(50 45% 22%);color:hsl(50 70% 78%)">AM</span></div>
+          <div>
+            <span class="ax-ag-title">Product demo Summit Union</span>
+            <span class="ax-ag-meta"><code>DL-00029</code> Summit Employees Union · New customer · Colorado · <b>Ava Mitchell</b></span>
+            
+          </div>
+          <div class="ax-ag-stage">
+            <small>No progress yet · 0 updates</small>
+            <span class="ax-ag-bar"><span style="width:0%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-off"><span class="ax-dot"></span>Planned</span>
+            <small>target $10,000</small>
+            <small>active Dec 05, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="upsell reporting module brightside studio lucas hayes illinois" data-status="run" data-scope="all" data-owner="Lucas Hayes">
+          <div class="ax-ag-avatar" title="Lucas Hayes"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(34 45% 22%);color:hsl(34 70% 78%)">LH</span></div>
+          <div>
+            <span class="ax-ag-title">Upsell reporting module</span>
+            <span class="ax-ag-meta"><code>DL-00014</code> Brightside Studio · Add-on · Illinois · <b>Lucas Hayes</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">stalled</span><span class="ax-ag-flag ">assigned by Emma Carter</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Demo · 3 updates</small>
+            <span class="ax-ag-bar"><span style="width:50%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-info"><span class="ax-dot"></span>In progress</span>
+            <small>target $8,000</small>
+            <small>active Nov 20, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="negotiation harbor fisheries harbor fisheries noah bennett maine" data-status="run" data-scope="all" data-owner="Noah Bennett">
+          <div class="ax-ag-avatar" title="Noah Bennett"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(134 45% 22%);color:hsl(134 70% 78%)">NB</span></div>
+          <div>
+            <span class="ax-ag-title">Negotiation Harbor Fisheries</span>
+            <span class="ax-ag-meta"><code>DL-00011</code> Harbor Fisheries · Renewal · Maine · <b>Noah Bennett</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">stalled</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Negotiation · 4 updates</small>
+            <span class="ax-ag-bar"><span style="width:67%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-info"><span class="ax-dot"></span>In progress</span>
+            <small>target $9,000</small>
+            <small>active Nov 19, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="follow-up after training cedar credit union mia torres arizona" data-status="won" data-scope="verify" data-owner="Mia Torres">
+          <div class="ax-ag-avatar" title="Mia Torres"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(230 45% 22%);color:hsl(230 70% 78%)">MT</span></div>
+          <div>
+            <span class="ax-ag-title">Follow-up after training</span>
+            <span class="ax-ag-meta"><code>DL-00006</code> Cedar Credit Union · Support · Arizona · <b>Mia Torres</b></span>
+            <span class="ax-ag-flags"><span class="ax-ag-flag warn">awaiting verification</span></span>
+          </div>
+          <div class="ax-ag-stage">
+            <small>Won · 6 updates</small>
+            <span class="ax-ag-bar"><span style="width:100%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-ok"><span class="ax-dot"></span>Won</span>
+            <small>target $6,500</small>
+            <small>active Dec 02, 2026</small>
+          </div>
+        </li>
+        <li class="ax-ag-item" data-search="cold call pinecrest co-op pinecrest co-op ethan brooks oregon" data-status="lost" data-scope="all" data-owner="Ethan Brooks">
+          <div class="ax-ag-avatar" title="Ethan Brooks"><span class="ax-avatar ax-avatar-ini" style="width:40px;height:40px;font-size:15px;background:hsl(144 45% 22%);color:hsl(144 70% 78%)">EB</span></div>
+          <div>
+            <span class="ax-ag-title">Cold call Pinecrest Co-op</span>
+            <span class="ax-ag-meta"><code>DL-00031</code> Pinecrest Co-op · New customer · Oregon · <b>Ethan Brooks</b></span>
+            
+          </div>
+          <div class="ax-ag-stage">
+            <small>Contacted · 1 update</small>
+            <span class="ax-ag-bar"><span style="width:17%"></span></span>
+          </div>
+          <div class="ax-ag-side">
+            <span class="ax-chip ax-chip-bad"><span class="ax-dot"></span>Lost</span>
+            
+            <small>active Nov 30, 2026</small>
+          </div>
+        </li>
+      </ul>
+      <div class="ax-empty" data-filter-empty hidden><b>Nothing matches</b><span>Change the filters or search.</span></div>
+    </div>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Page not found · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="notfound">
+
+<!-- ============================================================
+     PAGE · 404 — not found
+     ============================================================ -->
+<main class="ax-404">
+  <div class="ax-hero-grid"></div>
+  <div class="ax-hero-glow"></div>
+  <div class="ax-404-inner">
+    <a class="ax-brand" href="index.html" flex="a:middle" style="justify-content:center;margin-bottom:28px"><img src="assets/logo.svg" alt="Carbon" width="32"><span>Carbon <span class="ax-muted">Dashboard</span></span></a>
+    <span class="ax-404-code">404</span>
+    <h1 class="ax-title-sm"><span>Page not found</span></h1>
+    <p class="ax-text-sm">The page you are looking for was moved, renamed, or never existed.</p>
+    <div flex="a:middle g:2" style="justify-content:center"><a class="ax-btn ax-btn-light" href="index.html"><i class="bx bx-home-alt"></i> Back to home</a><a class="ax-btn ax-btn-ghost" href="docs.html">Read the docs</a></div>
+  </div>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Terms · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="terms">
+
+<!-- ============================================================
+     PAGE · TERMS — public long-form document card (from APEX Work "Syarat", dummy)
+     ============================================================ -->
+<main id="login" class="ax-login ax-terms-page">
+  <div class="ax-hero-grid"></div>
+  <div class="ax-login-inner ax-terms-inner">
+    <a class="ax-brand" href="login.html" flex="a:middle"><img src="assets/logo.svg" alt="Carbon" width="32"><span>Carbon <span class="ax-muted">Dashboard</span></span></a>
+    <article class="ax-panel ax-login-card ax-terms-card">
+      <div class="ax-login-body">
+        <p class="ax-eyebrow"><i class="bx bx-file"></i> Version 1 · effective 2026-11-20</p>
+        <h1 class="ax-title-sm"><span>Terms and Conditions</span></h1>
+        <div class="ax-terms-text"><p class="ax-terms-intro">These Terms govern the use of Carbon and the working relationship between the operator and every registered team member ("Partner"). By ticking the agreement box when signing up, the Partner confirms they have read, understood and accept the following terms.</p><h3>1. Definitions</h3><ol><li><b>Carbon</b> is the workspace used to record activities, progress, results and payouts.</li><li><b>Partner</b> means a team member whose account has been approved, including team leads.</li><li><b>Activity</b> means a work plan with its progress and outcome recorded in Carbon.</li></ol><h3>2. Accounts</h3><ol><li>Partners must provide accurate, complete and current information.</li><li>One person may hold only one account. Accounts may not be shared or sold.</li><li>Partners are responsible for keeping their password secret.</li></ol><h3>3. Conduct</h3><ol><li>Record activities, progress and photos <b>honestly</b>. Fake visits or closings are a serious violation.</li><li>Do not promise features, prices or discounts outside the official offer.</li><li>Respect other partners' prospects; coordinate through your team lead.</li></ol><h3>4. Confidentiality</h3><ol><li>Prospect data, price lists and team data are <b>confidential</b>.</li><li>Personal data must be handled according to the applicable data-protection rules.</li></ol><h3>5. Payouts</h3><ol><li>Payouts are only calculated from <b>Won</b> activities that have been <b>verified</b>.</li><li>Rates and schedules may change with notice; changes never apply to locked periods.</li></ol><h3>6. Changes</h3><ol><li>These terms may change. Each change gets a new version number and must be accepted again at sign-in.</li></ol></div>
+        <p class="ax-switch" style="margin-top:20px"><a href="register.html">Sign up as a member</a> · <a href="login.html">Sign in</a></p>
+      </div>
+    </article>
+    <small class="ax-caption">Copyright &copy; 2026, Anwar Achilles.</small>
+  </div>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

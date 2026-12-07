@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>Docs · Carbon</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('ax-scroll');</script>
+
+<!-- fonts & icons (CDN): Inter, JetBrains Mono, Boxicons 2.1.4 — <i class="bx bx-name"></i> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Exura CSS (base), then the Carbon styles -->
+<link rel="stylesheet" href="assets/exura/exura.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="docs">
+
+<!-- ============================================================
+     SIDEBAR — edit the menu here (copy it to every page)
+     ============================================================ -->
+<aside id="sidebar" class="ax-sidebar">
+  <a class="ax-brand" href="index.html" flex="a:middle">
+    <img src="assets/logo.svg" alt="Carbon" width="28">
+    <span>Carbon <span class="ax-muted">Dashboard</span></span>
+  </a>
+
+  <nav class="ax-side-nav">
+    <p class="ax-side-label">Overview</p>
+    <a href="index.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-home-alt"></i></span>
+      Home
+    </a>
+    <a href="workspace.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-circle"></i></span>
+      My workspace
+    </a>
+    <a href="analytics.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bar-chart-alt-2"></i></span>
+      Analytics<span class="ax-side-badge" title="Sample badge">4</span>
+    </a>
+    <p class="ax-side-label">Work</p>
+    <a href="pipeline.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-git-branch"></i></span>
+      Pipeline<span class="ax-side-badge" title="Sample badge">3</span>
+    </a>
+    <a href="table.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-table"></i></span>
+      Records<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="members.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-group"></i></span>
+      Members<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <a href="team.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-sitemap"></i></span>
+      My team
+    </a>
+    <a href="payouts.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-wallet"></i></span>
+      Payouts
+    </a>
+    <a href="notifications.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-bell"></i></span>
+      Notifications<span class="ax-side-badge" title="Sample badge">2</span>
+    </a>
+    <p class="ax-side-label">System</p>
+    <a href="api.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-key"></i></span>
+      API keys
+    </a>
+    <a href="docs.html" class="active">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-book-open"></i></span>
+      Docs
+    </a>
+    <a href="form.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-edit"></i></span>
+      Forms
+    </a>
+    <a href="profile.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-id-card"></i></span>
+      Profile
+    </a>
+    <p class="ax-side-label">Public pages</p>
+    <a href="login.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-log-in"></i></span>
+      Sign in
+    </a>
+    <a href="register.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-user-plus"></i></span>
+      Sign up
+    </a>
+    <a href="terms.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-file"></i></span>
+      Terms
+    </a>
+    <a href="404.html">
+      <span class="ax-side-icon" aria-hidden="true"><i class="bx bx-error-circle"></i></span>
+      404
+    </a>
+  </nav>
+
+  <div class="ax-side-foot">
+    <button id="logout" class="ax-btn ax-btn-ghost ax-btn-block" type="button"><i class="bx bx-log-out"></i> Sign out</button>
+    <a class="ax-side-terms" href="terms.html">Terms and Conditions</a>
+    <small class="ax-caption ax-copy">&copy; 2026 Anwar Achilles</small>
+    <small class="ax-version">Carbon · v1.0.0</small>
+  </div>
+</aside>
+<div id="sidebar-veil" class="ax-veil"></div>
+
+<!-- ============================================================
+     PAGE · DOCS — sticky doc header, preview/markdown tabs, table of contents, prose styles (from APEX Work "Docs", dummy)
+     ============================================================ -->
+<main class="ax-main" id="page-docs">
+  <header class="ax-topbar" flex="a:middle j:between">
+    <div flex="a:middle">
+      <button class="ax-icon-btn ax-burger" type="button" data-side-open aria-label="Menu"><i class="bx bx-menu"></i></button>
+      <span class="ax-crumb">Dashboard <span class="ax-muted">/</span> Docs</span>
+    </div>
+    <div flex="a:middle g:2"><button class="ax-btn ax-btn-ghost ax-btn-sm" type="button" id="demo-update"><i class="bx bx-refresh"></i> Update</button><span class="ax-chip"><i class="bx bx-shield-quarter"></i>Administrator</span></div>
+  </header>
+
+  <section class="ax-content">
+    <div class="ax-page-head">
+      <div>
+        <p class="ax-eyebrow">Guide</p>
+        <h1 class="ax-title-sm"><span>Docs</span></h1>
+        <p class="ax-text-sm">Carbon documentation: layout, components, Exura modules and theming. Read the preview, or copy the Markdown.</p>
+      </div>
+    </div>
+
+    <article class="ax-panel ax-doc-card">
+      <header class="ax-doc-head">
+        <div class="ax-doc-title"><i class="bx bx-book-open"></i><span>CARBON-DOCS.md</span><small class="ax-muted">31 lines</small></div>
+        <div class="ax-doc-tools">
+          <div class="ax-tabs" data-tabs="doc"><button type="button" data-tab="preview" class="active"><i class="bx bx-show"></i> Preview</button><button type="button" data-tab="raw"><i class="bx bx-code-alt"></i> Markdown</button></div>
+          <button type="button" class="ax-btn ax-btn-light ax-btn-sm ax-doc-copy" id="doc-copy"><i class="bx bx-copy"></i> <span>Copy</span></button>
+        </div>
+      </header>
+      <div class="ax-doc-view" data-pane-of="doc" data-pane="preview">
+        <nav class="ax-doc-toc" aria-label="Contents"><a href="#intro" class="active">Introduction</a><a href="#layout">Layout</a><a href="#components">Components</a><a href="#exura">Exura modules</a><a href="#filters">Filters</a><a href="#theme">Theming</a></nav>
+        <div class="ax-doc-md"><h2 id="intro">1. Introduction</h2><p>Carbon is a static dark dashboard template built on <b>Exura CSS + Exura JS</b>. Every page is plain HTML with dummy data, so you can copy a page and wire it to your own API.</p><blockquote>Tip: open any page directly in the browser — there is no build step.</blockquote><h2 id="layout">2. Layout</h2><p>Each dashboard page has three parts:</p><ol><li><code>.ax-sidebar</code> — brand, grouped menu, footer.</li><li><code>.ax-topbar</code> — breadcrumb and actions.</li><li><code>.ax-content</code> — page head, stats, panels.</li></ol><h2 id="components">3. Components</h2><table><thead><tr><th>Class</th><th>Use</th></tr></thead><tbody><tr><td><code>.ax-panel</code></td><td>Card surface</td></tr><tr><td><code>.ax-stats</code> / <code>.ax-stat</code></td><td>Stat tiles</td></tr><tr><td><code>.ax-table</code></td><td>Data table</td></tr><tr><td><code>.ax-chip</code></td><td>Status pill</td></tr><tr><td><code>.ax-tabs</code></td><td>Segmented tabs</td></tr></tbody></table><h2 id="exura">4. Exura modules</h2><p>An ExuraJS module renders a custom element from state:</p><pre><code>Exura.module(function demostats() {
+  const { state, effect, render } = demostats;
+  state.set('total', 0);
+  effect(() =&gt; render(), null);
+});
+demostats();          // bring it alive
+demostats.state.set('total', 6);</code></pre><p><code>{{key}}</code> is escaped, <code>{{{key}}}</code> inserts raw HTML.</p><h2 id="filters">5. Filters</h2><p>Lists use a tiny declarative filter in <code>app.js</code>: wrap the list in <code>data-filter</code>, give items <code>data-search</code> and <code>data-&lt;key&gt;</code>, then add <code>data-filter-search</code>, <code>data-filter-select="key"</code> or <code>data-filter-tag="key"</code> controls.</p><h2 id="theme">6. Theming</h2><p>Colors live in CSS variables on <code>:root</code>. Change <code>--color-primary</code> to rebrand every accent at once.</p></div>
+      </div>
+      <pre class="ax-doc" id="doc-text" data-pane-of="doc" data-pane="raw" hidden># Carbon — Documentation
+
+## 1. Introduction
+
+Carbon is a static dark dashboard template built on Exura CSS + Exura JS. Every page is plain HTML with dummy data, so you can copy a page and wire it to your own API.Tip: open any page directly in the browser — there is no build step.
+
+## 2. Layout
+
+Each dashboard page has three parts:.ax-sidebar — brand, grouped menu, footer..ax-topbar — breadcrumb and actions..ax-content — page head, stats, panels.
+
+## 3. Components
+
+ClassUse.ax-panelCard surface.ax-stats / .ax-statStat tiles.ax-tableData table.ax-chipStatus pill.ax-tabsSegmented tabs
+
+## 4. Exura modules
+
+An ExuraJS module renders a custom element from state:Exura.module(function demostats() {
+  const { state, effect, render } = demostats;
+  state.set(&#x27;total&#x27;, 0);
+  effect(() =&gt; render(), null);
+});
+demostats();          // bring it alive
+demostats.state.set(&#x27;total&#x27;, 6);{{key}} is escaped, {{{key}}} inserts raw HTML.
+
+## 5. Filters
+
+Lists use a tiny declarative filter in app.js: wrap the list in data-filter, give items data-search and data-&lt;key&gt;, then add data-filter-search, data-filter-select=&quot;key&quot; or data-filter-tag=&quot;key&quot; controls.
+
+## 6. Theming
+
+Colors live in CSS variables on :root. Change --color-primary to rebrand every accent at once.</pre>
+    </article>
+  </section>
+</main>
+
+<!-- modal: confirmation (Modal.confirm in assets/app.js) -->
+<div modal id="modal-confirm">
+  <div modal-container>
+    <div modal-content>
+      <div modal-header>
+        <h4 id="confirm-title">Confirm</h4>
+        <button modal-close type="button" class="ax-icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+      </div>
+      <div modal-body>
+        <p class="ax-text-sm" id="confirm-text"></p>
+        <div class="ax-modal-actions">
+          <button type="button" class="ax-btn ax-btn-ghost" data-close>Cancel</button>
+          <button type="button" class="ax-btn ax-btn-danger" id="confirm-ok">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast: short message -->
+<div id="toast" class="ax-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/exura/exura.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
