@@ -9,7 +9,7 @@
 
 <h1 align="center">Carbon</h1>
 
-<p align="center">A static dark dashboard template. It is plain HTML, CSS and JS built on **Exura CSS + Exura JS**, with dummy data only: no server and no build step. It combines the admin dashboard look (home, records, forms) with the team workspace look (pipeline, KPI, payouts, notifications…).</p>
+<p align="center">A static dark dashboard template. It is plain HTML, CSS and JS built on *Exura CSS + Exura JS*, with dummy data only: no server and no build step. It combines the admin dashboard look (home, records, forms) with the team workspace look (pipeline, KPI, payouts, notifications…).</p>
 
 
 ## Pages
